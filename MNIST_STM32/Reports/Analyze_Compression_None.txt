@@ -1,0 +1,149 @@
+
+Analyzing model 
+C:/Users/igouz/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.1/Utilities/windows/stedgeai.exe analyze --target stm32l4 --name mnist -m C:/Users/igouz/Downloads/5dense-mnist-10class-finetuned.tflite --compression none --verbosity 1 --workspace C:/Users/igouz/AppData/Local/Temp/mxAI_workspace612210859720014417679153052354765 --output C:/Users/igouz/.stm32cubemx/mnist_output 
+ST Edge AI Core v2.2.0-20266 2adc00962 
+Creating c (debug) info json file C:\Users\igouz\.stm32cubemx\mnist_output\mnist_c_info.json 
+  
+ Exec/report summary (analyze) 
+ ----------------------------------------------------------------------------------------------------------- 
+ model file         :   C:\Users\igouz\Downloads\5dense-mnist-10class-finetuned.tflite                       
+ type               :   tflite                                                                               
+ c_name             :   mnist                                                                                
+ compression        :   none                                                                                 
+ options            :   allocate-inputs, allocate-outputs                                                    
+ optimization       :   balanced                                                                             
+ target/series      :   stm32l4                                                                              
+ workspace dir      :   C:\Users\igouz\AppData\Local\Temp\mxAI_workspace612210859720014417679153052354765    
+ output dir         :   C:\Users\igouz\.stm32cubemx\mnist_output                                             
+ model_fmt          :   float                                                                                
+ model_name         :   node_5densemnist10classfinetuned                                                     
+ model_hash         :   0x237e178f674e8783827c1312930ea4c4                                                   
+ params #           :   575,050 items (2.19 MiB)                                                             
+ ----------------------------------------------------------------------------------------------------------- 
+ input 1/1          :   'serving_default_keras_tensor0', f32(1x784), 3.06 KBytes, activations                
+ output 1/1         :   'nl_5', f32(1x10), 40 Bytes, activations                                             
+ macc               :   576,160                                                                              
+ weights (ro)       :   2,300,200 B (2.19 MiB) (1 segment)                                                   
+ activations (rw)   :   5,184 B (5.06 KiB) (1 segment) *                                                     
+ ram (total)        :   5,184 B (5.06 KiB) = 5,184 + 0 + 0                                                   
+ ----------------------------------------------------------------------------------------------------------- 
+ (*) 'input'/'output' buffers are allocated in the activations buffer 
+Computing AI RT data/code size (target=stm32l4).. 
+ Model name - node_5densemnist10classfinetuned 
+ ------ ----------------------------------- --------------- ------------------- --------- -------------------------------- 
+ m_id   layer (original)                    oshape          param/size               macc                     connected to 
+ ------ ----------------------------------- --------------- ------------------- --------- -------------------------------- 
+ 0      serving_default_keras_tensor0 ()    [b:1,c:784] 
+        sequential_1_dense_1_MatMul ()      [b:512,c:784]   401,408/1,605,632 
+        sequential_1_dense.._1_BiasAdd ()   [b:512]         512/2,048 
+        gemm_0 (FULLY_CONNECTED)            [b:1,c:512]                           401,920    serving_default_keras_tensor0 
+                                                                                               sequential_1_dense_1_MatMul 
+                                                                                            sequential_1_dense.._1_BiasAdd 
+        nl_0_nl (FULLY_CONNECTED)           [b:1,c:512]                               512                           gemm_0 
+ ------ ----------------------------------- --------------- ------------------- --------- -------------------------------- 
+ 1      arith_constant7 ()                  [b:256,c:512]   131,072/524,288 
+        arith_constant2 ()                  [b:256]         256/1,024 
+        gemm_1 (FULLY_CONNECTED)            [b:1,c:256]                           131,328                          nl_0_nl 
+                                                                                                           arith_constant7 
+                                                                                                           arith_constant2 
+        nl_1_nl (FULLY_CONNECTED)           [b:1,c:256]                               256                           gemm_1 
+ ------ ----------------------------------- --------------- ------------------- --------- -------------------------------- 
+ 2      arith_constant6 ()                  [b:128,c:256]   32,768/131,072 
+        arith_constant1 ()                  [b:128]         128/512 
+        gemm_2 (FULLY_CONNECTED)            [b:1,c:128]                            32,896                          nl_1_nl 
+                                                                                                           arith_constant6 
+                                                                                                           arith_constant1 
+        nl_2_nl (FULLY_CONNECTED)           [b:1,c:128]                               128                           gemm_2 
+ ------ ----------------------------------- --------------- ------------------- --------- -------------------------------- 
+ 3      arith_constant5 ()                  [b:64,c:128]    8,192/32,768 
+        arith_constant ()                   [b:64]          64/256 
+        gemm_3 (FULLY_CONNECTED)            [b:1,c:64]                              8,256                          nl_2_nl 
+                                                                                                           arith_constant5 
+                                                                                                            arith_constant 
+        nl_3_nl (FULLY_CONNECTED)           [b:1,c:64]                                 64                           gemm_3 
+ ------ ----------------------------------- --------------- ------------------- --------- -------------------------------- 
+ 4      arith_constant4 ()                  [b:10,c:64]     640/2,560 
+        arith_constant3 ()                  [b:10]          10/40 
+        gemm_4 (FULLY_CONNECTED)            [b:1,c:10]                                650                          nl_3_nl 
+                                                                                                           arith_constant4 
+                                                                                                           arith_constant3 
+ ------ ----------------------------------- --------------- ------------------- --------- -------------------------------- 
+ 5      nl_5 (SOFTMAX)                      [b:1,c:10]                                150                           gemm_4 
+ ------ ----------------------------------- --------------- ------------------- --------- -------------------------------- 
+ model: macc=576,160 weights=2,300,200 activations=-- io=-- 
+ Number of operations per c-layer 
+ ------- ------ ------------------------ --------- -------------- 
+ c_id    m_id   name (type)                    #op           type 
+ ------- ------ ------------------------ --------- -------------- 
+ 0       0      gemm_0 (Dense)             401,920   smul_f32_f32 
+ 1       0      nl_0_nl (Nonlinearity)         512     op_f32_f32 
+ 2       1      gemm_1 (Dense)             131,328   smul_f32_f32 
+ 3       1      nl_1_nl (Nonlinearity)         256     op_f32_f32 
+ 4       2      gemm_2 (Dense)              32,896   smul_f32_f32 
+ 5       2      nl_2_nl (Nonlinearity)         128     op_f32_f32 
+ 6       3      gemm_3 (Dense)               8,256   smul_f32_f32 
+ 7       3      nl_3_nl (Nonlinearity)          64     op_f32_f32 
+ 8       4      gemm_4 (Dense)                 650   smul_f32_f32 
+ 9       5      nl_5 (Nonlinearity)            150     op_f32_f32 
+ ------- ------ ------------------------ --------- -------------- 
+ total                                     576,160 
+ Number of operation types 
+ ---------------- --------- ----------- 
+ operation type           #           % 
+ ---------------- --------- ----------- 
+ smul_f32_f32       575,050       99.8% 
+ op_f32_f32           1,110        0.2% 
+ Complexity report (model) 
+ ------ ------------------------------- ------------------------- ------------------------- -------- 
+ m_id   name                            c_macc                    c_rom                     c_id 
+ ------ ------------------------------- ------------------------- ------------------------- -------- 
+ 0      serving_default_keras_tensor0   ||||||||||||||||  69.8%   ||||||||||||||||  69.9%   [0, 1] 
+ 1      arith_constant7                 |||||             22.8%   |||||             22.8%   [2, 3] 
+ 2      arith_constant6                 ||                 5.7%   ||                 5.7%   [4, 5] 
+ 3      arith_constant5                 |                  1.4%   |                  1.4%   [6, 7] 
+ 4      arith_constant4                 |                  0.1%   |                  0.1%   [8] 
+ 5      nl_5                            |                  0.0%   |                  0.0%   [9] 
+ ------ ------------------------------- ------------------------- ------------------------- -------- 
+ macc=576,160 weights=2,300,200 act=5,184 ram_io=0 
+ Requested memory size by section - "stm32l4" target 
+ ------------------------------ ------- ----------- ------- ------- 
+ module                            text      rodata    data     bss 
+ ------------------------------ ------- ----------- ------- ------- 
+ NetworkRuntime1020_CM4_GCC.a     6,924           0       0       0 
+ mnist.o                            688          80   2,720     172 
+ mnist_data.o                        48          16      88       0 
+ lib (toolchain)*                   712          24       0       0 
+ ------------------------------ ------- ----------- ------- ------- 
+ RT total**                       8,372         120   2,808     172 
+ ------------------------------ ------- ----------- ------- ------- 
+ weights                              0   2,300,200       0       0 
+ activations                          0           0       0   5,184 
+ io                                   0           0       0       0 
+ ------------------------------ ------- ----------- ------- ------- 
+ TOTAL                            8,372   2,300,320   2,808   5,356 
+ ------------------------------ ------- ----------- ------- ------- 
+ *  toolchain objects (libm/libgcc*) 
+ ** RT AI runtime objects (kernels+infrastructure) 
+  Summary - "stm32l4" target 
+  -------------------------------------------------- 
+               FLASH (ro)     %*   RAM (rw)       % 
+  -------------------------------------------------- 
+  RT total         11,300   0.5%      2,980   36.5% 
+  -------------------------------------------------- 
+  TOTAL         2,311,500             8,164 
+  -------------------------------------------------- 
+  *  rt/total 
+Creating txt report file C:\Users\igouz\.stm32cubemx\mnist_output\mnist_analyze_report.txt 
+elapsed time (analyze): 11.933s 
+Model file:      5dense-mnist-10class-finetuned.tflite 
+Total Flash:     2311500 B (2.20 MiB) 
+    Weights:     2300200 B (2.19 MiB) 
+    Library:     11300 B (11.04 KiB) 
+Total Ram:       8164 B (7.97 KiB) 
+    Activations: 5184 B (5.06 KiB) 
+    Library:     2980 B (2.91 KiB) 
+    Input:       3136 B (3.06 KiB included in Activations) 
+    Output:      40 B (included in Activations) 
+Done 
+Analyze complete on AI model 
+Required Ram or Flash size for mnist is bigger than available Ram or Flash
