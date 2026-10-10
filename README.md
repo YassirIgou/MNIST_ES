@@ -1,93 +1,67 @@
-# MNIST_ES
+# MNIST sur systèmes embarqués - STM32 et FPGA
 
+## 1. Présentation du projet
 
+Ce dépôt regroupe les travaux réalisés autour de l'**entraînement, l'optimisation et l'intégration de réseaux de neurones sur des systèmes embarqués**, à partir du jeu de données **MNIST**.
 
-## Getting started
+L'objectif est d'étudier les contraintes liées au déploiement de modèles d'intelligence artificielle sur des plateformes matérielles disposant de ressources limitées, notamment en matière de mémoire, de calcul et de précision.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Les travaux portent principalement sur :
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- L'entraînement de réseaux de neurones **MLP** et **CNN** avec TensorFlow/Keras.
+- L'analyse de leur architecture et de leur complexité.
+- L'intégration des modèles sur **STM32L4** avec **STM32Cube.AI (X-CUBE-AI)**.
+- L'intégration d'un MLP optimisé avec **AIfES** dans **STM32CubeIDE**.
+- L'étude du déploiement des modèles sur **FPGA avec Vitis**.
 
-## Add your files
+## 2. Travaux réalisés
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### MNIST_STM32 - Intégration avec STM32Cube.AI
 
+Cette partie concerne l'intégration de réseaux MLP et CNN sur microcontrôleur STM32L4 à l'aide de **X-CUBE-AI**.
+
+Les travaux comprennent l'analyse des architectures, l'évaluation des ressources mémoire, la compression des poids du MLP et la validation des prédictions sur STM32.
+
+### MNIST_AIfES - Optimisation et intégration embarquée
+
+Cette partie concerne l'optimisation d'un réseau MLP pour réduire son occupation mémoire et faciliter son déploiement.
+
+Le modèle optimisé a été intégré sur STM32L4R9 avec **AIfES**, puis évalué à l'aide d'une communication UART avec Python.
+
+Cette partie est également destinée à accueillir les travaux de déploiement sur **FPGA avec Vitis**.
+
+## 3. Organisation du dépôt (à mettre à jour)
+
+```text
+MNIST_ES/
+│
+├── MNIST_STM32/
+│   ├── Model/
+│   ├── Reports/
+│   ├── ST/
+│   ├── emnist.ipynb
+│   └── README.md
+│
+├── MNIST_AIfES/
+│   ├── f32/
+│   ├── models/
+│   └── emnist.ipynb
+│
+└── README.md
 ```
-cd existing_repo
-git remote add origin https://gitlab.emse.fr/my.igouzoulene/mnist_es.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
+### Organisation des branches
 
-* [Set up project integrations](https://gitlab.emse.fr/my.igouzoulene/mnist_es/-/settings/integrations)
+| Branche | Contenu |
+|---|---|
+| `main` | Travaux principaux, modèles Python, intégration STM32Cube.AI et préparation du projet FPGA/Vitis |
+| `STM32CubeIDE` | Intégration du MLP optimisé avec AIfES sur STM32CubeIDE, code embarqué, README et captures des résultats |
 
-## Collaborate with your team
+La branche `main` constitue la branche principale du dépôt.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+La branche `STM32CubeIDE` permet de conserver séparément l'implémentation AIfES sur STM32, tandis que les prochains développements FPGA avec Vitis seront ajoutés à la branche principale.
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+**Projet :** Embedded IA  
+**Auteur :** Mohamed Yassir IGOUZOULENE
