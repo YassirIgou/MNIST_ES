@@ -22,13 +22,9 @@ Cette partie concerne l'intégration de réseaux MLP et CNN sur microcontrôleur
 
 Les travaux comprennent l'analyse des architectures, l'évaluation des ressources mémoire, la compression des poids du MLP et la validation des prédictions sur STM32.
 
-### MNIST_AIfES - Optimisation et intégration embarquée
+### MNIST_AIfES - (en cours)
 
-Cette partie concerne l'optimisation d'un réseau MLP pour réduire son occupation mémoire et faciliter son déploiement.
-
-Le modèle optimisé a été intégré sur STM32L4R9 avec **AIfES**, puis évalué à l'aide d'une communication UART avec Python.
-
-Cette partie est également destinée à accueillir les travaux de déploiement sur **FPGA avec Vitis**.
+Cette partie est destinée à accueillir les travaux de déploiement sur **FPGA avec Vitis**.
 
 ## 3. Organisation du dépôt (à mettre à jour)
 
@@ -54,8 +50,8 @@ MNIST_ES/
 
 | Branche | Contenu |
 |---|---|
-| `main` | Travaux principaux, modèles Python, intégration STM32Cube.AI et préparation du projet FPGA/Vitis |
-| `STM32CubeIDE` | Intégration du MLP optimisé avec AIfES sur STM32CubeIDE, code embarqué, README et captures des résultats |
+| `main` | intégration MLP STM32Cube.AI et préparation du projet AIfES sur FPGA/Vitis |
+| `STM32CubeIDE` | Intégration du MLP optimisé avec AIfES sur STM32CubeIDE |
 
 La branche `main` constitue la branche principale du dépôt.
 
