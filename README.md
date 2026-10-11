@@ -1,4 +1,4 @@
-# MNIST sur systèmes embarqués - STM32 et FPGA
+# MNIST sur systèmes embarqués - STM32
 
 ## 1. Présentation du projet
 
@@ -12,7 +12,6 @@ Les travaux portent principalement sur :
 - L'analyse de leur architecture et de leur complexité.
 - L'intégration des modèles sur **STM32L4** avec **STM32Cube.AI (X-CUBE-AI)**.
 - L'intégration d'un MLP optimisé avec **AIfES** dans **STM32CubeIDE**.
-- L'étude du déploiement des modèles sur **FPGA avec Vitis**.
 
 ## 2. Travaux réalisés
 
@@ -26,9 +25,7 @@ Les travaux comprennent l'analyse des architectures, l'évaluation des ressource
 
 Cette partie concerne l'optimisation d'un réseau MLP pour réduire son occupation mémoire et faciliter son déploiement.
 
-Le modèle optimisé a été intégré sur STM32L4R9 avec **AIfES**, puis évalué à l'aide d'une communication UART avec Python.
-
-Cette partie est également destinée à accueillir les travaux de déploiement sur **FPGA avec Vitis**.
+Le modèle optimisé a été intégré sur STM32L4R9 avec **AIfES** sur STM32CubeIDE, puis évalué à l'aide d'une communication UART avec Python.
 
 ## 3. Organisation du dépôt (branche STM32CubeIDE)
 
@@ -57,8 +54,8 @@ MNIST_ES/
 
 | Branche | Contenu |
 |---|---|
-| `main` | Travaux principaux, modèles Python, intégration STM32Cube.AI et préparation du projet FPGA/Vitis |
-| `STM32CubeIDE` | Intégration du MLP optimisé avec AIfES sur STM32CubeIDE, code embarqué, README et captures des résultats |
+| `main` | intégration STM32Cube.AI et préparation du projet FPGA/Vitis |
+| `STM32CubeIDE` | Intégration du MLP optimisé avec AIfES sur STM32CubeIDE |
 
 La branche `main` constitue la branche principale du dépôt.
 
