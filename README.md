@@ -2,9 +2,9 @@
 
 ## 1. Présentation du projet
 
-Ce dépôt regroupe les travaux réalisés autour de l'**entraînement, l'optimisation et l'intégration de réseaux de neurones sur des systèmes embarqués**, à partir du jeu de données **MNIST**.
+Ce dépôt regroupe les travaux réalisés autour de l'**entraînement, l'optimisation et l'intégration de réseaux de neurones sur un microcontrôleur STM32L4R9**, à partir du jeu de données **MNIST**.
 
-L'objectif est d'étudier les contraintes liées au déploiement de modèles d'intelligence artificielle sur des plateformes matérielles disposant de ressources limitées, notamment en matière de mémoire, de calcul et de précision.
+L'objectif est d'étudier les contraintes liées au déploiement de modèles d'IA sur des plateformes matérielles disposant de ressources limitées, notamment en matière de mémoire, de calcul et de précision.
 
 Les travaux portent principalement sur :
 
@@ -37,6 +37,7 @@ MNIST_ES/
 │   ├── Reports/
 │   ├── ST/
 │   ├── emnist.ipynb
+│   ├── Communication_STM32.py
 │   └── README.md
 │
 ├── MNIST_AIfES/
