@@ -60,12 +60,16 @@ aimodel_t model;
 uint16_t input_layer_shape[] = {DATASETS, INPUTS};
 
 ailayer_input_f32_t		input_layer	= AILAYER_INPUT_F32_A(2, input_layer_shape);
-ailayer_dense_f32_t		dense_layer_1	= AILAYER_DENSE_F32_A(128);
+ailayer_dense_f32_t		dense_layer_1	= AILAYER_DENSE_F32_A(512);
 ailayer_relu_f32_t		relu_layer_1	= AILAYER_RELU_F32_A();
-ailayer_dense_f32_t		dense_layer_2	= AILAYER_DENSE_F32_A(64);
+ailayer_dense_f32_t		dense_layer_2	= AILAYER_DENSE_F32_A(256);
 ailayer_relu_f32_t		relu_layer_2	= AILAYER_RELU_F32_A();
-ailayer_dense_f32_t		dense_layer_3	= AILAYER_DENSE_F32_A(10);
-ailayer_softmax_f32_t		softmax_layer_3	= AILAYER_SOFTMAX_F32_A();
+ailayer_dense_f32_t		dense_layer_3	= AILAYER_DENSE_F32_A(128);
+ailayer_relu_f32_t		relu_layer_3	= AILAYER_RELU_F32_A();
+ailayer_dense_f32_t		dense_layer_4	= AILAYER_DENSE_F32_A(64);
+ailayer_relu_f32_t		relu_layer_4	= AILAYER_RELU_F32_A();
+ailayer_dense_f32_t		dense_layer_5	= AILAYER_DENSE_F32_A(10);
+ailayer_softmax_f32_t		softmax_layer_5	= AILAYER_SOFTMAX_F32_A();
 
 
 uint16_t output_layer_shape[] = {DATASETS, OUTPUTS};
@@ -80,7 +84,11 @@ uint8_t aifes_f32_fnn_create_model()
   x = ailayer_dense_f32_default(&dense_layer_2, x);
   x = ailayer_relu_f32_default(&relu_layer_2, x);
   x = ailayer_dense_f32_default(&dense_layer_3, x);
-  x = ailayer_softmax_f32_default(&softmax_layer_3, x);
+  x = ailayer_relu_f32_default(&relu_layer_3, x);
+  x = ailayer_dense_f32_default(&dense_layer_4, x);
+  x = ailayer_relu_f32_default(&relu_layer_4, x);
+  x = ailayer_dense_f32_default(&dense_layer_5, x);
+  x = ailayer_softmax_f32_default(&softmax_layer_5, x);
   model.output_layer = x;
 
   aialgo_compile_model(&model); // Compile the AIfES model
