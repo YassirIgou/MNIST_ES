@@ -1,3 +1,0 @@
-C:/Users/igouz/Desktop/ISMIN/EI24_3A/FPGA/AIfES/vitis/lab1_platform/zynq_fsbl/build/CMakeFiles/fsbl.elf.dir
-C:/Users/igouz/Desktop/ISMIN/EI24_3A/FPGA/AIfES/vitis/lab1_platform/zynq_fsbl/build/CMakeFiles/edit_cache.dir
-C:/Users/igouz/Desktop/ISMIN/EI24_3A/FPGA/AIfES/vitis/lab1_platform/zynq_fsbl/build/CMakeFiles/rebuild_cache.dir
