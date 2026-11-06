@@ -8,11 +8,10 @@ L'objectif est d'étudier les contraintes liées au déploiement de modèles d'I
 
 Les travaux portent principalement sur :
 
-- L'entraînement de réseaux de neurones **MLP** et **CNN** avec TensorFlow/Keras.
-- L'analyse de leur architecture et de leur complexité.
+- L'étude de réseaux de neurones **MLP** et **CNN** avec TensorFlow/Keras.
 - L'intégration des modèles sur **STM32L4** avec **STM32Cube.AI (X-CUBE-AI)**.
 - L'intégration d'un MLP optimisé avec **AIfES** dans **STM32CubeIDE**.
-- L'étude du déploiement des modèles sur **FPGA Zynq-7000 (ZedBoard) avec Vitis**.
+- L'étude du déploiement du MLP sur **FPGA Zynq-7000 (ZedBoard) avec Xilinx Vivado/Vitis**.
 
 ## 2. Travaux réalisés
 
@@ -24,7 +23,7 @@ Les travaux comprennent l'analyse des architectures, l'évaluation des ressource
 
 ### MNIST_AIfES - (en cours)
 
-Cette partie est destinée à accueillir les travaux de déploiement sur **FPGA Zynq-7000 (ZedBoard) avec Vitis**.
+Cette partie est destinée à accueillir les travaux de déploiement sur la **ZedBoard**.
 
 ## 3. Organisation du dépôt (à mettre à jour)
 
