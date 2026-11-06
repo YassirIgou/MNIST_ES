@@ -1,10 +1,10 @@
-# MNIST sur systèmes embarqués - STM32 et FPGA
+# MNIST sur systèmes embarqués - µC et FPGA
 
 ## 1. Présentation du projet
 
 Ce dépôt regroupe les travaux réalisés autour de l'**entraînement, l'optimisation et l'intégration de réseaux de neurones sur des systèmes embarqués**, à partir du jeu de données **MNIST**.
 
-L'objectif est d'étudier les contraintes liées au déploiement de modèles d'intelligence artificielle sur des plateformes matérielles disposant de ressources limitées, notamment en matière de mémoire, de calcul et de précision.
+L'objectif est d'étudier les contraintes liées au déploiement de modèles d'IA sur des plateformes matérielles disposant de ressources limitées, notamment en matière de mémoire, de calcul et de précision.
 
 Les travaux portent principalement sur :
 
@@ -12,7 +12,7 @@ Les travaux portent principalement sur :
 - L'analyse de leur architecture et de leur complexité.
 - L'intégration des modèles sur **STM32L4** avec **STM32Cube.AI (X-CUBE-AI)**.
 - L'intégration d'un MLP optimisé avec **AIfES** dans **STM32CubeIDE**.
-- L'étude du déploiement des modèles sur **FPGA avec Vitis**.
+- L'étude du déploiement des modèles sur **FPGA Zynq-7000 (ZedBoard) avec Vitis**.
 
 ## 2. Travaux réalisés
 
@@ -24,7 +24,7 @@ Les travaux comprennent l'analyse des architectures, l'évaluation des ressource
 
 ### MNIST_AIfES - (en cours)
 
-Cette partie est destinée à accueillir les travaux de déploiement sur **FPGA avec Vitis**.
+Cette partie est destinée à accueillir les travaux de déploiement sur **FPGA Zynq-7000 (ZedBoard) avec Vitis**.
 
 ## 3. Organisation du dépôt (à mettre à jour)
 
@@ -39,6 +39,7 @@ MNIST_ES/
 │   └── README.md
 │
 ├── MNIST_AIfES/
+│   ├── AIfES_FPGA_PS
 │   ├── f32/
 │   ├── models/
 │   └── emnist.ipynb
@@ -50,7 +51,7 @@ MNIST_ES/
 
 | Branche | Contenu |
 |---|---|
-| `main` | intégration MLP STM32Cube.AI et préparation du projet AIfES sur FPGA/Vitis |
+| `main` | intégration MLP avec STM32Cube.AI et AIfES sur FPGA |
 | `STM32CubeIDE` | Intégration du MLP optimisé avec AIfES sur STM32CubeIDE |
 
 La branche `main` constitue la branche principale du dépôt.
