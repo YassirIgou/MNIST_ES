@@ -1,0 +1,41 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Fri Nov  6 17:48:59 2026
+# Process ID         : 10040
+# Current directory  : C:/vivado_tutorial/AIfES_FPGA_PS/lab1
+# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent5380 C:\vivado_tutorial\AIfES_FPGA_PS\lab1\lab1.xpr
+# Log file           : C:/vivado_tutorial/AIfES_FPGA_PS/lab1/vivado.log
+# Journal file       : C:/vivado_tutorial/AIfES_FPGA_PS/lab1\vivado.jou
+# Running On         : GCP-E102-26
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-12500
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16363 MB
+# Swap memory        : 16642 MB
+# Total Virtual      : 33006 MB
+# Available Virtual  : 23768 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/vivado_tutorial/AIfES_FPGA_PS/lab1/lab1.xpr
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu208ld:part0:2.0 available at C:/Xilinx/Vivado/2024.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu208ld/production/2.0/board.xml as part xczu58dr-fsvg1517-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu216ld:part0:2.0 available at C:/Xilinx/Vivado/2024.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu216ld/production/2.0/board.xml as part xczu59dr-ffvf1760-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670ld:part0:1.0 available at C:/Xilinx/Vivado/2024.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670ld/1.0/board.xml as part xczu57dr-fsve1156-2-i specified in board_part file is either invalid or not available
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2024.2/data/ip'.
+open_bd_design {C:/vivado_tutorial/AIfES_FPGA_PS/lab1/lab1.srcs/sources_1/bd/system/system.bd}
+Reading block design file <C:/vivado_tutorial/AIfES_FPGA_PS/lab1/lab1.srcs/sources_1/bd/system/system.bd>...
+Adding component instance block -- xilinx.com:ip:processing_system7:5.5 - processing_system7_0
+Successfully read diagram <system> from block design file <C:/vivado_tutorial/AIfES_FPGA_PS/lab1/lab1.srcs/sources_1/bd/system/system.bd>
+update_compile_order -fileset sources_1
+WARNING: [IP_Flow 19-474] Invalid Parameter 'Component_Name'
+exit
+INFO: [Common 17-206] Exiting Vivado at Fri Nov  6 17:51:16 2026...

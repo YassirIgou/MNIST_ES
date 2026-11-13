@@ -25,7 +25,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='C:/vivado_tutorial/lab1/lab1.runs/system_processing_system7_0_0_synth_1'
+HD_PWD='C:/vivado_tutorial/AIfES_FPGA_PS/lab1/lab1.runs/system_processing_system7_0_0_synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="system_processing_system7_0_0_synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1790944815">
+<GenRun Id="system_processing_system7_0_0_synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1794569255">
   <File Type="PA-TCL" Name="system_processing_system7_0_0.tcl"/>
-  <File Type="RDS-PROPCONSTRS" Name="system_processing_system7_0_0_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="system_processing_system7_0_0_reports.tcl"/>
   <File Type="RDS-RDS" Name="system_processing_system7_0_0.vds"/>
+  <File Type="RDS-PROPCONSTRS" Name="system_processing_system7_0_0_drc_synth.rpt"/>
   <File Type="RDS-UTIL" Name="system_processing_system7_0_0_utilization_synth.rpt"/>
   <File Type="RDS-UTIL-PB" Name="system_processing_system7_0_0_utilization_synth.pb"/>
   <File Type="RDS-DCP" Name="system_processing_system7_0_0.dcp"/>
@@ -12,6 +12,7 @@
   <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/system_processing_system7_0_0" RelGenDir="$PGENDIR/system_processing_system7_0_0">
     <File Path="$PSRCDIR/sources_1/bd/system/ip/system_processing_system7_0_0/system_processing_system7_0_0.xci">
       <FileInfo>
+        <Attr Name="Library" Val="xil_defaultlib"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -25,6 +26,7 @@
   <FileSet Name="constrs_in" Type="BlockSrcs" RelSrcDir="$PSRCDIR/system_processing_system7_0_0" RelGenDir="$PGENDIR/system_processing_system7_0_0">
     <File Path="$PSRCDIR/sources_1/bd/system/ip/system_processing_system7_0_0/system_processing_system7_0_0.xci">
       <FileInfo>
+        <Attr Name="Library" Val="xil_defaultlib"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -42,9 +44,7 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024">
-      <Desc>Vivado Synthesis Defaults</Desc>
-    </StratHandle>
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
     <Step Id="synth_design"/>
   </Strategy>
 </GenRun>
