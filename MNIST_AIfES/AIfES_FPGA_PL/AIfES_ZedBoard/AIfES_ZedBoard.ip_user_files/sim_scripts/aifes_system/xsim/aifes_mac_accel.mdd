@@ -1,0 +1,10 @@
+
+
+OPTION psf_version = 2.1;
+
+BEGIN DRIVER aifes_mac_accel
+	OPTION supported_peripherals = (aifes_mac_accel);
+	OPTION copyfiles = all;
+	OPTION VERSION = 1.0;
+	OPTION NAME = aifes_mac_accel;
+END DRIVER
